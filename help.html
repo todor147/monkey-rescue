@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Get Involved — Monkey Rescue</title>
+    <meta
+      name="description"
+      content="Invest in nature. Your donation helps Monkey Rescue protect endangered wildlife and the rainforests they need. Donate, volunteer or fundraise today."
+    />
+    <meta name="theme-color" content="#0f3d22" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="assets/rescue.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Get Involved — Monkey Rescue" />
+    <meta
+      property="og:description"
+      content="Your gift helps protect wildlife and the wild places they need to provide a healthy planet for us all."
+    />
+    <meta property="og:image" content="assets/forest above.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <noscript>
+      <style>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="index.html" aria-label="Monkey Rescue — home">
+          <img src="favicon.svg" alt="" width="40" height="40" />
+          <span>Monkey<b>Rescue</b></span>
+        </a>
+        <nav aria-label="Primary">
+          <button
+            class="nav-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <ul class="nav-menu" id="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="mission.html">Our Mission</a></li>
+            <li><a href="help.html" aria-current="page">Get Involved</a></li>
+            <li class="nav-cta">
+              <a class="btn btn--accent" href="#donate">Donate</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ===== Page hero ===== -->
+      <section class="page-hero">
+        <img class="page-hero__bg" src="assets/forest above.jpg" alt="" aria-hidden="true" />
+        <div class="container">
+          <p class="eyebrow">Get involved</p>
+          <h1>Invest in nature.</h1>
+          <p>
+            Monkey Rescue fights to save endangered animals. Your gift helps
+            protect wildlife and the wild places they need to provide a healthy
+            planet for us all.
+          </p>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a> / Get Involved
+          </nav>
+        </div>
+      </section>
+
+      <!-- ===== Donate ===== -->
+      <section class="section" id="donate">
+        <div class="container split">
+          <div class="prose reveal">
+            <p class="eyebrow">Why give</p>
+            <h2>It's our time to invest in the planet's wildlife.</h2>
+            <p>
+              Every natural zone is home to resources humans depend on
+              completely — from food and spices to clean water, oxygen,
+              medicines and materials. We are codependent with nature.
+            </p>
+            <p>
+              The rainforest is a global treasure of biodiversity that also acts
+              as a rich oxygen factory, a carbon bank and an enormous freshwater
+              store. What could be more important to humanity's future than this
+              lush wonder?
+            </p>
+            <p class="lead text-accent" style="font-weight: 600">
+              Donate today to help bring humans and wildlife closer together.
+            </p>
+          </div>
+
+          <!-- Donation widget -->
+          <div class="reveal" data-delay="1">
+            <div class="donate-card">
+              <form id="donate-form" novalidate>
+                <fieldset class="freq-toggle">
+                  <legend class="visually-hidden">Donation frequency</legend>
+                  <button type="button" class="is-active" data-freq="once">One-time</button>
+                  <button type="button" data-freq="monthly">Monthly</button>
+                </fieldset>
+
+                <fieldset style="border: 0; padding: 0; margin: 0">
+                  <legend class="visually-hidden">Choose an amount</legend>
+                  <div class="amount-grid">
+                    <button type="button" class="amount" data-amount="25">€25</button>
+                    <button type="button" class="amount is-active" data-amount="50">€50</button>
+                    <button type="button" class="amount" data-amount="100">€100</button>
+                    <button type="button" class="amount" data-amount="250">€250</button>
+                    <button type="button" class="amount" data-amount="500">€500</button>
+                    <button type="button" class="amount" data-amount="1000">€1,000</button>
+                  </div>
+                </fieldset>
+
+                <div class="field">
+                  <label for="custom-amount">Or enter your own amount</label>
+                  <div class="input-prefix">
+                    <span>€</span>
+                    <input
+                      class="custom-amount"
+                      id="custom-amount"
+                      type="number"
+                      min="1"
+                      step="1"
+                      inputmode="numeric"
+                      placeholder="Custom amount"
+                    />
+                  </div>
+                </div>
+
+                <p class="donate-impact" data-impact aria-live="polite"></p>
+
+                <button class="btn btn--accent btn--lg btn--block" type="submit" style="margin-top: 1rem">
+                  Donate now
+                </button>
+                <p style="font-size: 0.8rem; color: var(--muted); text-align: center; margin-top: 0.75rem">
+                  🔒 This is a demo form — no payment is processed.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Other ways to help ===== -->
+      <section class="section bg-soft" id="ways">
+        <div class="container">
+          <div class="section-head center">
+            <p class="eyebrow">More ways to make a difference</p>
+            <h2>Not just donations</h2>
+            <p class="lead">
+              There are many ways to support the cause — every one of them
+              counts.
+            </p>
+          </div>
+          <div class="grid grid--3">
+            <article class="card reveal">
+              <div class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3>Volunteer</h3>
+              <p>
+                Lend your time and skills in the field or from home. Every pair
+                of hands helps the forest recover faster.
+              </p>
+            </article>
+            <article class="card reveal" data-delay="1">
+              <div class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+              </div>
+              <h3>Fundraise</h3>
+              <p>
+                Start a campaign with friends, family or your workplace and
+                multiply your impact across the rainforest.
+              </p>
+            </article>
+            <article class="card reveal" data-delay="2">
+              <div class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M4 20 20 4"/><path d="M15 4h5v5"/></svg>
+              </div>
+              <h3>Spread the word</h3>
+              <p>
+                Share our mission online. Awareness is the first seed of
+                change — and it costs nothing to plant.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Video / closing ===== -->
+      <section class="section">
+        <div class="container split split--reverse">
+          <div class="split__media reveal">
+            <div class="video-embed">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/FMiIYvEF4_c?rel=0"
+                title="Why investing in nature matters"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+          <div class="prose reveal" data-delay="1">
+            <p class="eyebrow">The bigger picture</p>
+            <h2>Codependent with nature.</h2>
+            <p>
+              Protecting the rainforest isn't charity — it's an investment in
+              the systems that keep all of us alive. Clean air, clean water,
+              stable climate and astonishing biodiversity all start here.
+            </p>
+            <p>
+              <a class="btn btn--accent" href="#donate">Make your gift count</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html">
+              <img src="favicon.svg" alt="" width="44" height="44" />
+              <span>Monkey<b>Rescue</b></span>
+            </a>
+            <p>
+              A nonprofit working for reforestation, research, rehabilitation
+              and education across the world's tropical rainforests.
+            </p>
+            <div class="socials">
+              <a href="#" aria-label="Monkey Rescue on Instagram">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16Zm0 1.62c-3.15 0-3.5.01-4.74.07-1.14.05-1.76.24-2.17.4-.55.21-.94.47-1.35.88-.41.41-.67.8-.88 1.35-.16.41-.35 1.03-.4 2.17-.06 1.24-.07 1.59-.07 4.74s.01 3.5.07 4.74c.05 1.14.24 1.76.4 2.17.21.55.47.94.88 1.35.41.41.8.67 1.35.88.41.16 1.03.35 2.17.4 1.24.06 1.59.07 4.74.07s3.5-.01 4.74-.07c1.14-.05 1.76-.24 2.17-.4.55-.21.94-.47 1.35-.88.41-.41.67-.8.88-1.35.16-.41.35-1.03.4-2.17.06-1.24.07-1.59.07-4.74s-.01-3.5-.07-4.74c-.05-1.14-.24-1.76-.4-2.17a3.6 3.6 0 0 0-.88-1.35 3.6 3.6 0 0 0-1.35-.88c-.41-.16-1.03-.35-2.17-.4-1.24-.06-1.59-.07-4.74-.07Zm0 2.76a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6Zm0 1.62a3.68 3.68 0 1 0 0 7.36 3.68 3.68 0 0 0 0-7.36Zm5.48-2.9a1.24 1.24 0 1 1 0 2.48 1.24 1.24 0 0 1 0-2.48Z"/></svg>
+              </a>
+              <a href="#" aria-label="Monkey Rescue on Facebook">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14V7.5c0-1.03.5-2 2-2h1.5V2.14c-.41-.06-1.78-.14-3.06-.14C11.5 2 10 3.66 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
+              </a>
+              <a href="#" aria-label="Monkey Rescue on YouTube">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.2-.4-4.7c-.23-.83-.9-1.5-1.74-1.72C19.36 5.2 12 5.2 12 5.2s-7.36 0-8.86.38c-.83.22-1.5.89-1.73 1.72C1 8.8 1 12 1 12s0 3.2.4 4.7c.23.83.9 1.5 1.74 1.72C4.64 18.8 12 18.8 12 18.8s7.36 0 8.86-.38a2.5 2.5 0 0 0 1.74-1.72C23 15.2 23 12 23 12ZM9.75 14.85v-5.7L15 12l-5.25 2.85Z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About us</a></li>
+              <li><a href="mission.html">Our mission</a></li>
+              <li><a href="help.html">Get involved</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="help.html#donate">Donate</a></li>
+              <li><a href="help.html#ways">Other ways to help</a></li>
+              <li><a href="mission.html#focus">Our focus</a></li>
+              <li><a href="about.html#team">Our team</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Stay in the loop</h4>
+            <p>Conservation stories &amp; updates from the field.</p>
+            <form class="newsletter" data-newsletter>
+              <label class="visually-hidden" for="news-email">Email address</label>
+              <input
+                id="news-email"
+                type="email"
+                name="email"
+                placeholder="you@email.com"
+                required
+              />
+              <button type="submit" aria-label="Subscribe">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </form>
+            <address>
+              National Technological Park,<br />
+              Castletroy, Limerick, Ireland · V94 T9PX
+            </address>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> Monkey Rescue. All rights reserved.</p>
+          <nav class="legal" aria-label="Legal">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="help.html#donate">Donate</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===== Thank-you modal ===== -->
+    <div class="modal" id="thanks-modal" role="dialog" aria-modal="true" aria-labelledby="thanks-title" aria-hidden="true">
+      <div class="modal__dialog">
+        <button class="modal__close" data-modal-close aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <div class="modal__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h2 id="thanks-title">Thank you! 🐒</h2>
+        <p style="margin-top: 0.5rem">
+          Your generous gift of <strong data-amount-out>your donation</strong>
+          helps protect endangered primates and the rainforests they call home.
+        </p>
+        <button class="btn btn--accent btn--lg" data-modal-close style="margin-top: 1.25rem">
+          You're welcome!
+        </button>
+      </div>
+    </div>
+
+    <script src="main.js" defer></script>
+  </body>
+</html>
