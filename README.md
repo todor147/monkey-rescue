@@ -71,4 +71,4 @@ Limerick.
 2026 rebuild (responsive redesign, accessibility, performance and security
 work) by Todor Aleksandrov.
 
-Code licensed under the MIT License (see LICENSE). Photos and videos remain the property of their owners.
+The MIT License (see LICENSE) covers only the 2026 rebuild's code (HTML structure, CSS and JavaScript); the site copy from the 2022 CS4012 group project, the team photos, other photographs, fonts (OFL) and embedded videos remain with their respective owners.

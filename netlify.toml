@@ -16,12 +16,13 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
     Cross-Origin-Opener-Policy = "same-origin"
 
-# Long-lived caching ONLY for folders whose files are never overwritten.
-# Rule: a changed image or font gets a NEW filename (e.g. hero-amazon-1080-v2.avif).
+# Images keep stable filenames (unversioned), so they get a one-week cache with
+# stale-while-revalidate. Only the versioned font files are cached as immutable:
+# a changed font gets a NEW filename (e.g. plus-jakarta-sans-latin-wght-5.3.1.woff2).
 [[headers]]
   for = "/assets/img/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
 
 [[headers]]
   for = "/assets/fonts/*"

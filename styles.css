@@ -1521,6 +1521,18 @@ p {
   background: #eef2ec;
 }
 
+/* 404: footer sits at the bottom of the viewport */
+.page-404 {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-404 main {
+  flex: 1 0 auto;
+}
+
 .toast {
   position: fixed;
   left: 50%;
@@ -1530,7 +1542,10 @@ p {
   background: var(--forest-800);
   color: #fff;
   padding: 0.9rem 1.4rem;
-  border-radius: 999px;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  text-align: center;
+  border-radius: 1.25rem;
   box-shadow: var(--shadow-lg);
   font-weight: 600;
   transition: transform 0.4s var(--ease);
