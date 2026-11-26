@@ -1,59 +1,72 @@
-# 🐒 Monkey Rescue
+# Monkey Rescue
 
-A responsive, accessible website for **Monkey Rescue** — a (fictional) nonprofit
-dedicated to reforestation, research, rehabilitation and education across the
-world's tropical rainforests.
+A responsive, accessible demo website for **Monkey Rescue**, a fictional
+rainforest-conservation charity.
 
-> Originally built as a first-year college project, now fully renovated into a
-> modern, responsive, accessible static site.
+**Live:** https://monkey-rescue.netlify.app/
+
+> This is a portfolio project, not a real organisation. The donation and
+> newsletter forms are front-end demos: nothing is charged and no data is
+> stored or sent anywhere.
 
 ## Pages
 
-| File            | Page              | Highlights                                            |
-| --------------- | ----------------- | ----------------------------------------------------- |
-| `index.html`    | Home              | Hero, animated impact stats, focus areas, video, CTA  |
-| `about.html`    | About + Team      | Story, values, co-founder cards                       |
-| `mission.html`  | Our Mission       | Vision, four focus pillars, goals & approach          |
-| `help.html`     | Get Involved      | Interactive donation widget + thank-you modal         |
+| File           | Page         | Highlights                                           |
+| -------------- | ------------ | ---------------------------------------------------- |
+| `index.html`   | Home         | Hero, animated impact stats, focus areas, video, CTA |
+| `about.html`   | About + Team | Story, values, co-founder cards                      |
+| `mission.html` | Our Mission  | Vision, four focus pillars, goals and approach       |
+| `help.html`    | Get Involved | Donation widget demo with an accessible dialog       |
+| `404.html`     | Not found    | Served by Netlify for unknown URLs                   |
 
-## Tech & approach
+## Tech and approach
 
-- **Plain HTML, CSS and vanilla JS** — no build step, no dependencies. Open
-  `index.html` in a browser and it just works.
-- **One shared stylesheet** (`styles.css`) built on CSS custom properties
-  (design tokens), replacing four duplicated per-page stylesheets.
-- **One shared script** (`main.js`) for the mobile nav, scroll-reveal
-  animations, animated counters, the donation widget and the modal — all as
-  progressive enhancement (the site is fully usable without JS).
-- **Responsive**, mobile-first layout using CSS grid & flexbox with fluid
-  `clamp()` typography.
-- **Accessible**: semantic landmarks, skip link, keyboard-friendly nav & modal,
-  `aria` labelling, visible focus styles and `prefers-reduced-motion` support.
-- **Modern `<head>`**: viewport meta, description, theme-color, Open Graph tags
-  and an inline SVG favicon (`favicon.svg`).
-
-## What changed in the renovation
-
-- Replaced invalid/deprecated markup (`<p1>`, `<h>`, `align=`, `cm` font units,
-  `<iframe>` inside `<p>`) with semantic, standards-compliant HTML5.
-- Removed the autoplay background audio (poor UX / accessibility).
-- Renamed files to clean URLs (no spaces): `about.html`, `mission.html`,
-  `help.html`.
-- Turned the `alert()` donate button into a real donation widget (amount picker,
-  one-time/monthly toggle, live impact estimate) with an accessible modal.
-- Consolidated four stylesheets into one tokenised design system.
+- **Plain HTML, CSS and vanilla JS.** No framework, no build step, no runtime
+  dependencies.
+- **One stylesheet** (`styles.css`) built on CSS custom properties, and **one
+  script** (`main.js`) for the mobile menu, scroll reveal, counters, the
+  donation widget, the dialog and the click-to-load videos.
+- **Works without JavaScript for reading:** content, navigation and images are
+  all available; the interactive demos (donation widget, newsletter, videos)
+  need JS, and the newsletter form is hidden when JS is off.
+- **Accessible:** semantic landmarks, skip link, keyboard-friendly menu and
+  dialog (Escape closes, focus returns), visible focus, WCAG AA contrast,
+  `prefers-reduced-motion` support. Checked with axe-core and Lighthouse.
+- **Fast:** AVIF/WebP images via `<picture>`, self-hosted variable fonts, and
+  YouTube players that load only when clicked.
+- **Locked down:** `netlify.toml` sets a strict Content Security Policy (with
+  Trusted Types) and other security headers.
 
 ## Run locally
 
-It's a static site — just open `index.html`, or serve the folder:
+Serve the folder with any static server (opening the file directly also
+works, apart from the 404 page and the pretty URLs):
 
 ```bash
-# Python
 python -m http.server 8000
 # then visit http://localhost:8000
 ```
 
+Validate the markup (optional, needs Node):
+
+```bash
+npx html-validate "*.html"
+```
+
+## Assets
+
+- Photos: `assets/img/` (AVIF and WebP). Files there are never overwritten: a
+  changed image gets a new name, because the folder is cached for a year.
+- Fonts: Inter and Plus Jakarta Sans (SIL Open Font License 1.1), self-hosted
+  in `assets/fonts/` with their licence files.
+- Videos are embedded from YouTube and credited on the page: National
+  Geographic and Alex Collins.
+
 ## Credits
 
-Imagery and brand assets live in `assets/`. The donation flow is a front-end
-demo only — no payment is processed.
+Originally built in 2022 by Alexey Sidorov, Todor Aleksandrov, Michael
+Beletsky and David Thorne for the CS4012 module at the University of
+Limerick.
+
+2026 rebuild (responsive redesign, accessibility, performance and security
+work) by Todor Aleksandrov.
