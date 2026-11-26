@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://monkey-rescue.netlify.app/sitemap.xml

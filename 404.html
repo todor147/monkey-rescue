@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found — Monkey Rescue</title>
+    <meta name="description" content="This page does not exist on the Monkey Rescue demo site." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0f3d22" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-5.3.0.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/" aria-label="Monkey Rescue — home">
+          <img src="/favicon.svg" alt="" width="40" height="40" />
+          <span>Monkey<b>Rescue</b></span>
+        </a>
+      </div>
+    </header>
+    <main id="main">
+      <section class="page-hero">
+        <picture>
+          <source type="image/avif" media="(max-width: 640px)" srcset="/assets/img/jungle-dark-640.avif" />
+          <source type="image/webp" media="(max-width: 640px)" srcset="/assets/img/jungle-dark-640.webp" />
+          <source type="image/avif" srcset="/assets/img/jungle-dark-1080.avif" />
+          <img class="page-hero__bg" src="/assets/img/jungle-dark-1080.webp" alt="" width="1080" height="607" fetchpriority="high" decoding="async" />
+        </picture>
+        <div class="container">
+          <p class="eyebrow">Error 404</p>
+          <h1>This page has gone back to the wild.</h1>
+          <p>The link may be old or mistyped. Try one of these instead:</p>
+          <p class="cta-band__actions">
+            <a class="btn btn--accent btn--lg" href="/">Back to home</a>
+            <a class="btn btn--light btn--lg" href="/mission">Our mission</a>
+            <a class="btn btn--light btn--lg" href="/help">Get involved</a>
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <p>© 2026 Monkey Rescue. A fictional charity. Originally a 2022 University of Limerick group project; rebuilt in 2026 by Todor Aleksandrov.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
