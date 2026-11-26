@@ -1,0 +1,46 @@
+# Monkey Rescue: static site. Build settings (no build command, publish = repo root)
+# stay in the Netlify UI; this file only adds response headers and one redirect.
+
+# Security headers for every response.
+# CSP = exactly what the pages load: /main.js, /styles.css, /noscript.css, self-hosted fonts,
+# same-origin images, YouTube posters (i.ytimg.com) and the click-to-load youtube-nocookie player.
+# main.js has no innerHTML/eval sinks, so Trusted Types can be required. If you ever add
+# innerHTML, remove require-trusted-types-for or add a TT policy.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+
+# Long-lived caching ONLY for folders whose files are never overwritten.
+# Rule: a changed image or font gets a NEW filename (e.g. hero-amazon-1080-v2.avif).
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/favicon.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/apple-touch-icon.png"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+# Keep repo-only documentation off the public site.
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
