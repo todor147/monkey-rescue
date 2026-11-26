@@ -1531,6 +1531,15 @@ p {
 
 .page-404 main {
   flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-404 .page-hero {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .toast {
