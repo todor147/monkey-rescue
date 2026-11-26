@@ -314,4 +314,23 @@
       openModal();
     });
   });
+
+  /* ---- YouTube facade: load the player only when asked ------ */
+  // Trusted-Types safe: no innerHTML, only createElement + properties.
+  document.querySelectorAll("[data-yt]").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      var iframe = document.createElement("iframe");
+      iframe.src =
+        "https://www.youtube-nocookie.com/embed/" +
+        encodeURIComponent(link.getAttribute("data-yt")) +
+        "?autoplay=1&rel=0";
+      iframe.title = link.getAttribute("data-title") || "YouTube video";
+      iframe.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      link.replaceWith(iframe);
+      iframe.focus();
+    });
+  });
 })();
