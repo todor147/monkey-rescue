@@ -34,6 +34,16 @@
           opacity: 1 !important;
           transform: none !important;
         }
+        @media (max-width: 880px) {
+          .site-header { position: relative; }
+          .nav { height: auto; min-height: var(--header-h); flex-wrap: wrap; padding-block: 0.75rem; }
+          .nav-toggle { display: none !important; }
+          .nav-menu { position: static; flex-basis: 100%; flex-direction: row; flex-wrap: wrap;
+            align-items: center; gap: 0.25rem 0.5rem; padding: 0; background: none; border: 0;
+            box-shadow: none; transform: none; opacity: 1; visibility: visible; pointer-events: auto; }
+          .nav-menu a:not(.btn) { padding: 0.5rem 0.6rem; font-size: 0.98rem; border-bottom: 0; }
+          .nav-cta { margin: 0; }
+        }
       </style>
     </noscript>
   </head>
@@ -42,12 +52,13 @@
 
     <header class="site-header">
       <div class="container nav">
-        <a class="brand" href="index.html" aria-label="Monkey Rescue — home">
+        <a class="brand" href="index.html">
           <img src="favicon.svg" alt="" width="40" height="40" />
-          <span>Monkey<b>Rescue</b></span>
+          <span>Monkey<span class="visually-hidden"> </span><b>Rescue</b></span>
         </a>
         <nav aria-label="Primary">
           <button
+            type="button"
             class="nav-toggle"
             aria-label="Toggle navigation menu"
             aria-expanded="false"
@@ -81,7 +92,7 @@
             ground.
           </p>
           <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="index.html">Home</a> / About
+            <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">About</span>
           </nav>
         </div>
       </section>
@@ -262,7 +273,7 @@
           <div class="footer-brand">
             <a class="brand" href="index.html">
               <img src="favicon.svg" alt="" width="44" height="44" />
-              <span>Monkey<b>Rescue</b></span>
+              <span>Monkey<span class="visually-hidden"> </span><b>Rescue</b></span>
             </a>
             <p>
               A nonprofit working for reforestation, research, rehabilitation
@@ -282,7 +293,7 @@
           </div>
 
           <div class="footer-col">
-            <h4>Explore</h4>
+            <h2>Explore</h2>
             <ul>
               <li><a href="index.html">Home</a></li>
               <li><a href="about.html">About us</a></li>
@@ -292,7 +303,7 @@
           </div>
 
           <div class="footer-col">
-            <h4>Support</h4>
+            <h2>Support</h2>
             <ul>
               <li><a href="help.html#donate">Donate</a></li>
               <li><a href="help.html#ways">Other ways to help</a></li>
@@ -302,7 +313,7 @@
           </div>
 
           <div class="footer-col">
-            <h4>Stay in the loop</h4>
+            <h2>Stay in the loop</h2>
             <p>Conservation stories &amp; updates from the field.</p>
             <form class="newsletter" data-newsletter>
               <label class="visually-hidden" for="news-email">Email address</label>

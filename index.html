@@ -35,6 +35,16 @@
           opacity: 1 !important;
           transform: none !important;
         }
+        @media (max-width: 880px) {
+          .site-header { position: relative; }
+          .nav { height: auto; min-height: var(--header-h); flex-wrap: wrap; padding-block: 0.75rem; }
+          .nav-toggle { display: none !important; }
+          .nav-menu { position: static; flex-basis: 100%; flex-direction: row; flex-wrap: wrap;
+            align-items: center; gap: 0.25rem 0.5rem; padding: 0; background: none; border: 0;
+            box-shadow: none; transform: none; opacity: 1; visibility: visible; pointer-events: auto; }
+          .nav-menu a:not(.btn) { padding: 0.5rem 0.6rem; font-size: 0.98rem; border-bottom: 0; }
+          .nav-cta { margin: 0; }
+        }
       </style>
     </noscript>
   </head>
@@ -44,12 +54,13 @@
     <!-- ===== Header ===== -->
     <header class="site-header">
       <div class="container nav">
-        <a class="brand" href="index.html" aria-label="Monkey Rescue — home">
+        <a class="brand" href="index.html">
           <img src="favicon.svg" alt="" width="40" height="40" />
-          <span>Monkey<b>Rescue</b></span>
+          <span>Monkey<span class="visually-hidden"> </span><b>Rescue</b></span>
         </a>
         <nav aria-label="Primary">
           <button
+            type="button"
             class="nav-toggle"
             aria-label="Toggle navigation menu"
             aria-expanded="false"
@@ -82,7 +93,7 @@
         <div class="container">
           <div class="hero__inner">
             <span class="hero__badge">
-              <span class="dot">★</span> Registered 501(c)(3) nonprofit
+              <span class="dot" aria-hidden="true">★</span> Registered 501(c)(3) nonprofit
             </span>
             <p class="eyebrow">Reforest · Research · Rehabilitate · Educate</p>
             <h1>Saving the world's rainforests, one primate at a time.</h1>
@@ -108,19 +119,19 @@
         <div class="container">
           <div class="stats">
             <div class="stat reveal">
-              <div class="stat__num" data-count="1200" data-suffix="+">0</div>
+              <div class="stat__num" data-count="1200" data-suffix="+">1,200+</div>
               <div class="stat__label">Animals helped</div>
             </div>
             <div class="stat reveal" data-delay="1">
-              <div class="stat__num" data-count="48000" data-suffix="+">0</div>
+              <div class="stat__num" data-count="48000" data-suffix="+">48,000+</div>
               <div class="stat__label">Trees replanted</div>
             </div>
             <div class="stat reveal" data-delay="2">
-              <div class="stat__num" data-count="32">0</div>
+              <div class="stat__num" data-count="32">32</div>
               <div class="stat__label">Partner communities</div>
             </div>
             <div class="stat reveal" data-delay="3">
-              <div class="stat__num" data-count="100" data-suffix="%">0</div>
+              <div class="stat__num" data-count="100" data-suffix="%">100%</div>
               <div class="stat__label">Mission-driven</div>
             </div>
           </div>
@@ -160,10 +171,10 @@
               and the people who live there.
             </p>
             <div class="pill-row">
-              <span class="pill">🌳 Reforestation</span>
-              <span class="pill">🔬 Field research</span>
-              <span class="pill">🐒 Rehabilitation</span>
-              <span class="pill">📚 Education</span>
+              <span class="pill"><span aria-hidden="true">🌳</span> Reforestation</span>
+              <span class="pill"><span aria-hidden="true">🔬</span> Field research</span>
+              <span class="pill"><span aria-hidden="true">🐒</span> Rehabilitation</span>
+              <span class="pill"><span aria-hidden="true">📚</span> Education</span>
             </div>
           </div>
         </div>
@@ -262,7 +273,7 @@
               </li>
             </ul>
             <p>
-              <a class="btn btn--ghost" href="about.html">Meet the team →</a>
+              <a class="btn btn--ghost" href="about.html">Meet the team <span aria-hidden="true">→</span></a>
             </p>
           </div>
         </div>
@@ -298,7 +309,7 @@
           <div class="footer-brand">
             <a class="brand" href="index.html">
               <img src="favicon.svg" alt="" width="44" height="44" />
-              <span>Monkey<b>Rescue</b></span>
+              <span>Monkey<span class="visually-hidden"> </span><b>Rescue</b></span>
             </a>
             <p>
               A nonprofit working for reforestation, research, rehabilitation
@@ -318,7 +329,7 @@
           </div>
 
           <div class="footer-col">
-            <h4>Explore</h4>
+            <h2>Explore</h2>
             <ul>
               <li><a href="index.html">Home</a></li>
               <li><a href="about.html">About us</a></li>
@@ -328,7 +339,7 @@
           </div>
 
           <div class="footer-col">
-            <h4>Support</h4>
+            <h2>Support</h2>
             <ul>
               <li><a href="help.html#donate">Donate</a></li>
               <li><a href="help.html#ways">Other ways to help</a></li>
@@ -338,7 +349,7 @@
           </div>
 
           <div class="footer-col">
-            <h4>Stay in the loop</h4>
+            <h2>Stay in the loop</h2>
             <p>Conservation stories &amp; updates from the field.</p>
             <form class="newsletter" data-newsletter>
               <label class="visually-hidden" for="news-email">Email address</label>

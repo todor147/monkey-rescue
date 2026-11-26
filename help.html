@@ -34,6 +34,16 @@
           opacity: 1 !important;
           transform: none !important;
         }
+        @media (max-width: 880px) {
+          .site-header { position: relative; }
+          .nav { height: auto; min-height: var(--header-h); flex-wrap: wrap; padding-block: 0.75rem; }
+          .nav-toggle { display: none !important; }
+          .nav-menu { position: static; flex-basis: 100%; flex-direction: row; flex-wrap: wrap;
+            align-items: center; gap: 0.25rem 0.5rem; padding: 0; background: none; border: 0;
+            box-shadow: none; transform: none; opacity: 1; visibility: visible; pointer-events: auto; }
+          .nav-menu a:not(.btn) { padding: 0.5rem 0.6rem; font-size: 0.98rem; border-bottom: 0; }
+          .nav-cta { margin: 0; }
+        }
       </style>
     </noscript>
   </head>
@@ -42,12 +52,13 @@
 
     <header class="site-header">
       <div class="container nav">
-        <a class="brand" href="index.html" aria-label="Monkey Rescue — home">
+        <a class="brand" href="index.html">
           <img src="favicon.svg" alt="" width="40" height="40" />
-          <span>Monkey<b>Rescue</b></span>
+          <span>Monkey<span class="visually-hidden"> </span><b>Rescue</b></span>
         </a>
         <nav aria-label="Primary">
           <button
+            type="button"
             class="nav-toggle"
             aria-label="Toggle navigation menu"
             aria-expanded="false"
@@ -81,7 +92,7 @@
             planet for us all.
           </p>
           <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="index.html">Home</a> / Get Involved
+            <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Get Involved</span>
           </nav>
         </div>
       </section>
@@ -114,19 +125,19 @@
               <form id="donate-form" novalidate>
                 <fieldset class="freq-toggle">
                   <legend class="visually-hidden">Donation frequency</legend>
-                  <button type="button" class="is-active" data-freq="once">One-time</button>
-                  <button type="button" data-freq="monthly">Monthly</button>
+                  <button type="button" class="is-active" data-freq="once" aria-pressed="true">One-time</button>
+                  <button type="button" data-freq="monthly" aria-pressed="false">Monthly</button>
                 </fieldset>
 
                 <fieldset style="border: 0; padding: 0; margin: 0">
                   <legend class="visually-hidden">Choose an amount</legend>
                   <div class="amount-grid">
-                    <button type="button" class="amount" data-amount="25">€25</button>
-                    <button type="button" class="amount is-active" data-amount="50">€50</button>
-                    <button type="button" class="amount" data-amount="100">€100</button>
-                    <button type="button" class="amount" data-amount="250">€250</button>
-                    <button type="button" class="amount" data-amount="500">€500</button>
-                    <button type="button" class="amount" data-amount="1000">€1,000</button>
+                    <button type="button" class="amount" data-amount="25" aria-pressed="false">€25</button>
+                    <button type="button" class="amount is-active" data-amount="50" aria-pressed="true">€50</button>
+                    <button type="button" class="amount" data-amount="100" aria-pressed="false">€100</button>
+                    <button type="button" class="amount" data-amount="250" aria-pressed="false">€250</button>
+                    <button type="button" class="amount" data-amount="500" aria-pressed="false">€500</button>
+                    <button type="button" class="amount" data-amount="1000" aria-pressed="false">€1,000</button>
                   </div>
                 </fieldset>
 
@@ -142,8 +153,10 @@
                       step="1"
                       inputmode="numeric"
                       placeholder="Custom amount"
+                      aria-describedby="amount-error"
                     />
                   </div>
+                  <p class="field-error" id="amount-error" hidden>Please enter an amount of €1 or more.</p>
                 </div>
 
                 <p class="donate-impact" data-impact aria-live="polite"></p>
@@ -152,7 +165,7 @@
                   Donate now
                 </button>
                 <p style="font-size: 0.8rem; color: var(--muted); text-align: center; margin-top: 0.75rem">
-                  🔒 This is a demo form — no payment is processed.
+                  <span aria-hidden="true">🔒</span> This is a demo form — no payment is processed.
                 </p>
               </form>
             </div>
@@ -242,7 +255,7 @@
           <div class="footer-brand">
             <a class="brand" href="index.html">
               <img src="favicon.svg" alt="" width="44" height="44" />
-              <span>Monkey<b>Rescue</b></span>
+              <span>Monkey<span class="visually-hidden"> </span><b>Rescue</b></span>
             </a>
             <p>
               A nonprofit working for reforestation, research, rehabilitation
@@ -262,7 +275,7 @@
           </div>
 
           <div class="footer-col">
-            <h4>Explore</h4>
+            <h2>Explore</h2>
             <ul>
               <li><a href="index.html">Home</a></li>
               <li><a href="about.html">About us</a></li>
@@ -272,7 +285,7 @@
           </div>
 
           <div class="footer-col">
-            <h4>Support</h4>
+            <h2>Support</h2>
             <ul>
               <li><a href="help.html#donate">Donate</a></li>
               <li><a href="help.html#ways">Other ways to help</a></li>
@@ -282,7 +295,7 @@
           </div>
 
           <div class="footer-col">
-            <h4>Stay in the loop</h4>
+            <h2>Stay in the loop</h2>
             <p>Conservation stories &amp; updates from the field.</p>
             <form class="newsletter" data-newsletter>
               <label class="visually-hidden" for="news-email">Email address</label>
@@ -316,20 +329,20 @@
     </footer>
 
     <!-- ===== Thank-you modal ===== -->
-    <div class="modal" id="thanks-modal" role="dialog" aria-modal="true" aria-labelledby="thanks-title" aria-hidden="true">
+    <div class="modal" id="thanks-modal" role="dialog" aria-modal="true" aria-labelledby="thanks-title">
       <div class="modal__dialog">
-        <button class="modal__close" data-modal-close aria-label="Close">
+        <button type="button" class="modal__close" data-modal-close aria-label="Close">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
         <div class="modal__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
         </div>
-        <h2 id="thanks-title">Thank you! 🐒</h2>
+        <h2 id="thanks-title">Thank you! <span aria-hidden="true">🐒</span></h2>
         <p style="margin-top: 0.5rem">
           Your generous gift of <strong data-amount-out>your donation</strong>
           helps protect endangered primates and the rainforests they call home.
         </p>
-        <button class="btn btn--accent btn--lg" data-modal-close style="margin-top: 1.25rem">
+        <button type="button" class="btn btn--accent btn--lg" data-modal-close style="margin-top: 1.25rem">
           You're welcome!
         </button>
       </div>

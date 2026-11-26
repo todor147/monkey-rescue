@@ -21,6 +21,12 @@
       toggle.setAttribute("aria-expanded", String(open));
     });
 
+    // Close when keyboard focus leaves the open menu (otherwise the next focused element can sit under the panel).
+    menu.addEventListener("focusout", function (e) {
+      var to = e.relatedTarget;
+      if (menu.classList.contains("is-open") && to && !menu.contains(to) && to !== toggle) closeMenu();
+    });
+
     // Close when a link is tapped or when clicking outside.
     menu.addEventListener("click", function (e) {
       if (e.target.closest("a")) closeMenu();
@@ -37,7 +43,10 @@
     });
 
     window.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeMenu();
+      if (e.key !== "Escape" || !menu.classList.contains("is-open")) return;
+      var hadFocus = menu.contains(document.activeElement);
+      closeMenu();
+      if (hadFocus) toggle.focus();
     });
   }
 
@@ -100,6 +109,7 @@
         el.textContent = prefix + formatNum(target) + suffix;
         return;
       }
+      // HTML ships the final figure; only reset to 0 at the moment the count-up starts.
       var duration = 1600;
       var start = null;
       var step = function (ts) {
@@ -125,7 +135,7 @@
             }
           });
         },
-        { threshold: 0.6 }
+        { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
       );
       counters.forEach(function (el) {
         co.observe(el);
@@ -134,10 +144,15 @@
   }
 
   /* ---- Toast helper --------------------------------------- */
+  var statusRegion = document.createElement("div");
+  statusRegion.className = "visually-hidden";
+  statusRegion.setAttribute("role", "status");
+  document.body.appendChild(statusRegion);
   function showToast(message) {
+    statusRegion.textContent = message;
     var toast = document.createElement("div");
     toast.className = "toast";
-    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-hidden", "true");
     toast.textContent = message;
     document.body.appendChild(toast);
     requestAnimationFrame(function () {
@@ -165,10 +180,18 @@
   var donateForm = document.getElementById("donate-form");
   var modal = document.getElementById("thanks-modal");
 
+  var lastFocus = null;
+  function setBackgroundInert(on) {
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el !== modal && el.tagName !== "SCRIPT") el.inert = on;
+    });
+  }
+
   function openModal() {
     if (!modal) return;
+    lastFocus = document.activeElement;
+    setBackgroundInert(true);
     modal.classList.add("is-open");
-    modal.removeAttribute("aria-hidden");
     var close = modal.querySelector("[data-modal-close]");
     if (close) close.focus();
     document.body.style.overflow = "hidden";
@@ -177,8 +200,9 @@
   function closeModal() {
     if (!modal) return;
     modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    setBackgroundInert(false);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
   if (modal) {
@@ -199,14 +223,15 @@
     var customInput = donateForm.querySelector("#custom-amount");
     var freqBtns = donateForm.querySelectorAll(".freq-toggle button");
     var impactEl = donateForm.querySelector("[data-impact]");
+    var amountError = donateForm.querySelector("#amount-error");
     var selected = 50;
 
     var impacts = [
       { min: 0, text: "Every euro helps protect rainforest habitat." },
-      { min: 25, text: "≈ plants and protects 25 native saplings. 🌳" },
-      { min: 50, text: "≈ funds a week of care for a rescued monkey. 🐒" },
-      { min: 100, text: "≈ supports a community education workshop. 📚" },
-      { min: 250, text: "≈ protects an acre of threatened rainforest. 🌍" },
+      { min: 25, text: "About 25 native saplings planted and protected.", icon: "🌳" },
+      { min: 50, text: "About a week of care for a rescued monkey.", icon: "🐒" },
+      { min: 100, text: "About one community education workshop.", icon: "📚" },
+      { min: 250, text: "About an acre of threatened rainforest protected.", icon: "🌍" },
     ];
 
     var updateImpact = function () {
@@ -216,12 +241,19 @@
         if (selected >= i.min) match = i;
       });
       impactEl.textContent = match.text;
+      if (match.icon) {
+        var icon = document.createElement("span");
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = " " + match.icon;
+        impactEl.appendChild(icon);
+      }
     };
 
     var setActiveAmount = function (value, btn) {
       selected = value;
       amountBtns.forEach(function (b) {
         b.classList.toggle("is-active", b === btn);
+        b.setAttribute("aria-pressed", String(b === btn));
       });
       updateImpact();
     };
@@ -237,6 +269,7 @@
       customInput.addEventListener("input", function () {
         amountBtns.forEach(function (b) {
           b.classList.remove("is-active");
+          b.setAttribute("aria-pressed", "false");
         });
         selected = parseFloat(customInput.value) || 0;
         updateImpact();
@@ -246,9 +279,9 @@
     freqBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         freqBtns.forEach(function (b) {
-          b.classList.remove("is-active");
+          b.classList.toggle("is-active", b === btn);
+          b.setAttribute("aria-pressed", String(b === btn));
         });
-        btn.classList.add("is-active");
       });
     });
 
@@ -256,6 +289,14 @@
 
     donateForm.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (!(selected >= 1)) {
+        customInput.setAttribute("aria-invalid", "true");
+        if (amountError) amountError.hidden = false;
+        customInput.focus();
+        return;
+      }
+      customInput.removeAttribute("aria-invalid");
+      if (amountError) amountError.hidden = true;
       openModal();
       var amountOut = modal && modal.querySelector("[data-amount-out]");
       if (amountOut) {
