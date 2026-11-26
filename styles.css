@@ -1256,6 +1256,10 @@ p {
   margin-top: 1rem;
 }
 
+.newsletter[hidden] {
+  display: none;
+}
+
 .newsletter input {
   flex: 1;
   min-width: 0;

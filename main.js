@@ -168,10 +168,11 @@
 
   /* ---- Newsletter (demo only) ----------------------------- */
   document.querySelectorAll("[data-newsletter]").forEach(function (form) {
+    form.hidden = false; // demo form only shown when JS can intercept it
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var input = form.querySelector("input");
-      showToast("Thanks for subscribing! 🌱");
+      showToast("Demo only: no email was stored. 🌱");
       if (input) input.value = "";
     });
   });
