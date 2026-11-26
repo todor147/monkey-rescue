@@ -82,7 +82,10 @@
     <main id="main">
       <!-- ===== Page hero ===== -->
       <section class="page-hero">
-        <img class="page-hero__bg" src="assets/forest dark.jpg" alt="" aria-hidden="true" />
+        <picture>
+          <source type="image/avif" srcset="assets/img/forest-dark-670.avif" />
+          <img class="page-hero__bg" src="assets/img/forest-dark-670.webp" alt="" width="670" height="491" fetchpriority="high" decoding="async" />
+        </picture>
         <div class="container">
           <p class="eyebrow">About us</p>
           <h1>Driven by the field, not the boardroom.</h1>
@@ -125,11 +128,10 @@
           </div>
           <div class="split__media reveal" data-delay="1">
             <div class="media-frame">
-              <img
-                src="assets/monkey rain.jpg"
-                alt="A howler monkey resting among rain-soaked rainforest leaves"
-                loading="lazy"
-              />
+              <picture>
+                <source type="image/avif" srcset="assets/img/howler-monkey-275.avif" />
+                <img src="assets/img/howler-monkey-275.webp" alt="A howler monkey resting among rain-soaked rainforest leaves" width="275" height="183" loading="lazy" decoding="async" />
+              </picture>
             </div>
             <div class="media-sticker">
               <b>2022</b>

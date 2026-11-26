@@ -82,7 +82,12 @@
     <main id="main">
       <!-- ===== Page hero ===== -->
       <section class="page-hero">
-        <img class="page-hero__bg" src="assets/jungle dark.jpg" alt="" aria-hidden="true" />
+        <picture>
+          <source type="image/avif" media="(max-width: 640px)" srcset="assets/img/jungle-dark-640.avif" />
+          <source type="image/webp" media="(max-width: 640px)" srcset="assets/img/jungle-dark-640.webp" />
+          <source type="image/avif" srcset="assets/img/jungle-dark-1080.avif" />
+          <img class="page-hero__bg" src="assets/img/jungle-dark-1080.webp" alt="" width="1080" height="607" fetchpriority="high" decoding="async" />
+        </picture>
         <div class="container">
           <p class="eyebrow">Our vision</p>
           <h1>Conserving the world's largest wild places.</h1>
@@ -101,11 +106,10 @@
         <div class="container split split--reverse">
           <div class="split__media reveal">
             <div class="media-frame">
-              <img
-                src="assets/monkey 2.jpg"
-                alt="A tufted capuchin monkey walking along a branch"
-                loading="lazy"
-              />
+              <picture>
+                <source type="image/avif" srcset="assets/img/capuchin-monkey-275.avif" />
+                <img src="assets/img/capuchin-monkey-275.webp" alt="A tufted capuchin monkey walking along a branch" width="275" height="183" loading="lazy" decoding="async" />
+              </picture>
             </div>
             <div class="media-sticker">
               <b>4</b>
@@ -208,11 +212,10 @@
           </div>
           <div class="split__media reveal" data-delay="1">
             <div class="media-frame">
-              <img
-                src="assets/forest above.jpg"
-                alt="Aerial view of lush coastal rainforest meeting the sea"
-                loading="lazy"
-              />
+              <picture>
+                <source type="image/avif" srcset="assets/img/forest-above-640.avif 640w, assets/img/forest-above-1024.avif 1024w" sizes="(max-width: 880px) 100vw, 560px" />
+                <img src="assets/img/forest-above-1024.webp" srcset="assets/img/forest-above-640.webp 640w, assets/img/forest-above-1024.webp 1024w" sizes="(max-width: 880px) 100vw, 560px" alt="Aerial view of lush coastal rainforest meeting the sea" width="1024" height="683" loading="lazy" decoding="async" />
+              </picture>
             </div>
           </div>
         </div>
