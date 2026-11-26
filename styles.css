@@ -1558,3 +1558,18 @@ p {
     transform: none;
   }
 }
+
+/* ---- Utility classes (replace inline style attributes; needed for a strict CSP) ---- */
+.fw-600 { font-weight: 600; }
+.fieldset-reset { border: 0; padding: 0; margin: 0; }
+.mt-1 { margin-top: 1rem; }
+.donate-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 0.75rem;
+}
+.mt-05 { margin-top: 0.5rem; }
+.mt-125 { margin-top: 1.25rem; }
+.eyebrow--center { justify-content: center; color: var(--canopy); }
+.h2-narrow { max-width: 22ch; margin-inline: auto; }

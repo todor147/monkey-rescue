@@ -23,24 +23,7 @@
 
     <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-5.3.0.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
-    <noscript>
-      <style>
-        .reveal {
-          opacity: 1 !important;
-          transform: none !important;
-        }
-        @media (max-width: 880px) {
-          .site-header { position: relative; }
-          .nav { height: auto; min-height: var(--header-h); flex-wrap: wrap; padding-block: 0.75rem; }
-          .nav-toggle { display: none !important; }
-          .nav-menu { position: static; flex-basis: 100%; flex-direction: row; flex-wrap: wrap;
-            align-items: center; gap: 0.25rem 0.5rem; padding: 0; background: none; border: 0;
-            box-shadow: none; transform: none; opacity: 1; visibility: visible; pointer-events: auto; }
-          .nav-menu a:not(.btn) { padding: 0.5rem 0.6rem; font-size: 0.98rem; border-bottom: 0; }
-          .nav-cta { margin: 0; }
-        }
-      </style>
-    </noscript>
+    <noscript><link rel="stylesheet" href="noscript.css" /></noscript>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -114,7 +97,7 @@
               store. What could be more important to humanity's future than this
               lush wonder?
             </p>
-            <p class="lead text-accent" style="font-weight: 600">
+            <p class="lead text-accent fw-600">
               Donate today to help bring humans and wildlife closer together.
             </p>
           </div>
@@ -129,7 +112,7 @@
                   <button type="button" data-freq="monthly" aria-pressed="false">Monthly</button>
                 </fieldset>
 
-                <fieldset style="border: 0; padding: 0; margin: 0">
+                <fieldset class="fieldset-reset">
                   <legend class="visually-hidden">Choose an amount</legend>
                   <div class="amount-grid">
                     <button type="button" class="amount" data-amount="25" aria-pressed="false">€25</button>
@@ -161,10 +144,10 @@
 
                 <p class="donate-impact" data-impact aria-live="polite"></p>
 
-                <button class="btn btn--accent btn--lg btn--block" type="submit" style="margin-top: 1rem">
+                <button class="btn btn--accent btn--lg btn--block mt-1" type="submit">
                   Donate now
                 </button>
-                <p style="font-size: 0.8rem; color: var(--muted); text-align: center; margin-top: 0.75rem">
+                <p class="donate-note">
                   <span aria-hidden="true">🔒</span> Demo form: no payment is processed and nothing is charged.
                 </p>
               </form>
@@ -326,12 +309,12 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
         </div>
         <h2 id="thanks-title">Thank you! <span aria-hidden="true">🐒</span></h2>
-        <p style="margin-top: 0.5rem">
+        <p class="mt-05">
           This is a demo, so nothing was charged. At a real charity, a gift of
           <strong data-amount-out>your donation</strong> would help protect
           endangered primates and the rainforests they call home.
         </p>
-        <button type="button" class="btn btn--accent btn--lg" data-modal-close style="margin-top: 1.25rem">
+        <button type="button" class="btn btn--accent btn--lg mt-125" data-modal-close>
           Close
         </button>
       </div>
