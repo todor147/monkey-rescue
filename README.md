@@ -16,7 +16,7 @@ rainforest-conservation charity.
 | `index.html`   | Home         | Hero, animated impact stats, focus areas, video, CTA |
 | `about.html`   | About + Team | Story, values, co-founder cards                      |
 | `mission.html` | Our Mission  | Vision, four focus pillars, goals and approach       |
-| `help.html`    | Get Involved | Donation widget demo with an accessible dialog       |
+| `help.html`    | Get Involved | Donation widget demo with an accessible dialog, share button |
 | `404.html`     | Not found    | Served by Netlify for unknown URLs                   |
 
 ## Tech and approach
@@ -27,8 +27,8 @@ rainforest-conservation charity.
   script** (`main.js`) for the mobile menu, scroll reveal, counters, the
   donation widget, the dialog and the click-to-load videos.
 - **Works without JavaScript for reading:** content, navigation and images are
-  all available; the interactive demos (donation widget, newsletter, videos)
-  need JS, and the newsletter form is hidden when JS is off.
+  all available; the interactive demos (donation widget, share button, newsletter, videos)
+  need JS; the share button and newsletter form are hidden when JS is off.
 - **Accessible:** semantic landmarks, skip link, keyboard-friendly menu and
   dialog (Escape closes, focus returns), visible focus, WCAG AA contrast,
   `prefers-reduced-motion` support. Checked with axe-core and Lighthouse.

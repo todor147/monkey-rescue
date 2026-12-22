@@ -87,7 +87,7 @@
 
       <!-- ===== Donate ===== -->
       <section class="section" id="donate">
-        <div class="container split">
+        <div class="container split split--form-first">
           <div class="prose reveal">
             <p class="eyebrow">Why give</p>
             <h2>It's our time to invest in the planet's wildlife.</h2>
@@ -108,9 +108,10 @@
           </div>
 
           <!-- Donation widget -->
-          <div class="reveal" data-delay="1">
+          <div class="split__form reveal" data-delay="1">
             <div class="donate-card">
               <form id="donate-form" novalidate>
+                <h2 class="donate-card__title">Choose an amount</h2>
                 <fieldset class="freq-toggle">
                   <legend class="visually-hidden">Donation frequency</legend>
                   <button type="button" class="is-active" data-freq="once" aria-pressed="true">One-time</button>
@@ -132,28 +133,26 @@
                 <div class="field">
                   <label for="custom-amount">Or enter your own amount</label>
                   <div class="input-prefix">
-                    <span>€</span>
+                    <span aria-hidden="true">€</span>
                     <input
                       class="custom-amount"
                       id="custom-amount"
                       type="number"
                       min="1"
-                      step="1"
-                      inputmode="numeric"
+                      max="100000"
+                      step="0.01"
+                      inputmode="decimal"
                       placeholder="Custom amount"
-                      aria-describedby="amount-error"
                     />
                   </div>
-                  <p class="field-error" id="amount-error" hidden>Please enter an amount of €1 or more.</p>
+                  <p class="field-error" id="amount-error" hidden>Please enter an amount between €1 and €100,000.</p>
                 </div>
 
                 <p class="donate-impact" data-impact aria-live="polite">About a week of care for a rescued monkey.<span aria-hidden="true"> 🐒</span></p>
 
-                <button class="btn btn--accent btn--lg btn--block mt-1" type="submit">
-                  Donate now
-                </button>
+                <button class="btn btn--accent btn--lg btn--block mt-1" type="submit" data-donate-submit>Donate €50</button>
                 <p class="donate-note">
-                  <span aria-hidden="true">🔒</span> Demo form: no payment is processed and nothing is charged.
+                  <span aria-hidden="true">🔒</span> Demo form: no payment is processed and nothing is charged. The impact examples are made up.
                 </p>
               </form>
             </div>
@@ -182,6 +181,7 @@
                 Lend your time and skills in the field or from home. Every pair
                 of hands helps the forest recover faster.
               </p>
+              <a class="card__action" href="https://www.volunteer.ie/" target="_blank" rel="noopener noreferrer">Find a role on Volunteer Ireland&nbsp;<span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
             </article>
             <article class="card reveal" data-delay="1">
               <div class="card__icon" aria-hidden="true">
@@ -192,6 +192,7 @@
                 Start a campaign with friends, family or your workplace and
                 multiply your impact across the rainforest.
               </p>
+              <a class="card__action" href="https://www.rainforesttrust.org/" target="_blank" rel="noopener noreferrer">Support Rainforest Trust&nbsp;<span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
             </article>
             <article class="card reveal" data-delay="2">
               <div class="card__icon" aria-hidden="true">
@@ -202,8 +203,10 @@
                 Share our mission online. Awareness is the first seed of
                 change — and it costs nothing to plant.
               </p>
+              <button type="button" class="card__action" data-share hidden>Share this site</button>
             </article>
           </div>
+          <p class="demo-note">Monkey Rescue is fictional, so the first two links go to real organisations. They have no connection to this site.</p>
         </div>
       </section>
 
@@ -213,7 +216,10 @@
           <div class="split__media reveal">
             <div class="video-embed">
               <a class="video-facade" href="https://www.youtube.com/watch?v=FMiIYvEF4_c" data-yt="FMiIYvEF4_c" data-title="What is Wildlife Conservation and Why does it Matter to You? (Alex Collins)">
-                <img src="https://i.ytimg.com/vi/FMiIYvEF4_c/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" />
+                <picture>
+                  <source type="image/avif" srcset="assets/img/forest-dark-670.avif" />
+                  <img src="assets/img/forest-dark-670.webp" alt="" width="670" height="491" loading="lazy" decoding="async" />
+                </picture>
                 <span class="video-facade__play" aria-hidden="true"></span>
                 <span class="visually-hidden">Play video: What is Wildlife Conservation and Why does it Matter to You?, by Alex Collins (loads YouTube)</span>
               </a>
@@ -317,7 +323,7 @@
         <h2 id="thanks-title">Thank you! <span aria-hidden="true">🐒</span></h2>
         <p class="mt-05">
           This is a demo, so nothing was charged. At a real charity, a gift of
-          <strong data-amount-out>your donation</strong> would help protect
+          <strong data-amount-out>your chosen amount</strong> would help protect
           endangered primates and the rainforests they call home.
         </p>
         <button type="button" class="btn btn--accent btn--lg mt-125" data-modal-close>

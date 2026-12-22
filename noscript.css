@@ -9,7 +9,8 @@
   .nav-toggle { display: none !important; }
   .nav-menu { position: static; flex-basis: 100%; flex-direction: row; flex-wrap: wrap;
     align-items: center; gap: 0.25rem 0.5rem; padding: 0; background: none; border: 0;
-    box-shadow: none; transform: none; opacity: 1; visibility: visible; pointer-events: auto; }
+    box-shadow: none; transform: none; opacity: 1; visibility: visible; pointer-events: auto;
+    max-height: none; overflow: visible; }
   .nav-menu a:not(.btn) { padding: 0.5rem 0.6rem; font-size: 0.98rem; border-bottom: 0; }
   .nav-cta { margin: 0; }
 }

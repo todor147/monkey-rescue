@@ -177,6 +177,36 @@
     });
   });
 
+  /* ---- Share button: native share sheet, else copy the link ---- */
+  document.querySelectorAll("[data-share]").forEach(function (btn) {
+    var url = "https://monkey-rescue.netlify.app/";
+    btn.hidden = false;
+    var copyLink = function () {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        showToast("Copy this link: " + url);
+        return;
+      }
+      navigator.clipboard.writeText(url).then(
+        function () { showToast("Link copied."); },
+        function () { showToast("Copy this link: " + url); }
+      );
+    };
+    btn.addEventListener("click", function () {
+      if (!navigator.share) {
+        copyLink();
+        return;
+      }
+      navigator.share({
+        title: "Monkey Rescue",
+        text: "A demo site for a fictional rainforest charity.",
+        url: url,
+      }).catch(function (err) {
+        // Closing the share sheet is not an error.
+        if (!err || err.name !== "AbortError") copyLink();
+      });
+    });
+  });
+
   /* ---- Donation widget + modal ---------------------------- */
   var donateForm = document.getElementById("donate-form");
   var modal = document.getElementById("thanks-modal");
@@ -225,7 +255,10 @@
     var freqBtns = donateForm.querySelectorAll(".freq-toggle button");
     var impactEl = donateForm.querySelector("[data-impact]");
     var amountError = donateForm.querySelector("#amount-error");
+    var submitBtn = donateForm.querySelector("[data-donate-submit]");
+    var MAX_AMOUNT = 100000;
     var selected = 50;
+    var monthly = false;
 
     var impacts = [
       { min: 0, text: "Every euro helps protect rainforest habitat." },
@@ -235,13 +268,35 @@
       { min: 250, text: "About an acre of threatened rainforest protected.", icon: "🌍" },
     ];
 
-    var updateImpact = function () {
+    var isValid = function () {
+      return selected >= 1 && selected <= MAX_AMOUNT;
+    };
+
+    var amountLabel = function () {
+      var digits = selected % 1 ? 2 : 0;
+      var euro = "€" + selected.toLocaleString("en-IE", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+      });
+      return monthly ? euro + " a month" : euro;
+    };
+
+    var clearError = function () {
+      if (!customInput) return;
+      customInput.removeAttribute("aria-invalid");
+      customInput.removeAttribute("aria-describedby");
+      if (amountError) amountError.hidden = true;
+    };
+
+    var update = function () {
+      if (isValid()) clearError();
+      if (submitBtn) submitBtn.textContent = isValid() ? "Donate " + amountLabel() : "Donate";
       if (!impactEl) return;
       var match = impacts[0];
       impacts.forEach(function (i) {
         if (selected >= i.min) match = i;
       });
-      impactEl.textContent = match.text;
+      impactEl.textContent = (monthly && match.min > 0 ? "Every month: " : "") + match.text;
       if (match.icon) {
         var icon = document.createElement("span");
         icon.setAttribute("aria-hidden", "true");
@@ -256,7 +311,7 @@
         b.classList.toggle("is-active", b === btn);
         b.setAttribute("aria-pressed", String(b === btn));
       });
-      updateImpact();
+      update();
     };
 
     amountBtns.forEach(function (btn) {
@@ -273,7 +328,7 @@
           b.setAttribute("aria-pressed", "false");
         });
         selected = parseFloat(customInput.value) || 0;
-        updateImpact();
+        update();
       });
     }
 
@@ -283,37 +338,27 @@
           b.classList.toggle("is-active", b === btn);
           b.setAttribute("aria-pressed", String(b === btn));
         });
+        monthly = btn.getAttribute("data-freq") === "monthly";
+        update();
       });
     });
 
-    updateImpact();
+    update();
 
     donateForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!(selected >= 1)) {
+      if (!isValid()) {
         customInput.setAttribute("aria-invalid", "true");
+        customInput.setAttribute("aria-describedby", "amount-error");
         if (amountError) amountError.hidden = false;
         customInput.focus();
         return;
       }
-      customInput.removeAttribute("aria-invalid");
-      if (amountError) amountError.hidden = true;
-      openModal();
       var amountOut = modal && modal.querySelector("[data-amount-out]");
-      if (amountOut) {
-        amountOut.textContent =
-          "€" + (selected > 0 ? selected.toLocaleString("en-US") : "your gift");
-      }
+      if (amountOut) amountOut.textContent = amountLabel();
+      openModal();
     });
   }
-
-  /* Simple donate buttons elsewhere on the site */
-  document.querySelectorAll("[data-open-thanks]").forEach(function (btn) {
-    btn.addEventListener("click", function (e) {
-      e.preventDefault();
-      openModal();
-    });
-  });
 
   /* ---- YouTube facade: load the player only when asked ------ */
   // Trusted-Types safe: no innerHTML, only createElement + properties.
