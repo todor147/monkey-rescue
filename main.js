@@ -360,6 +360,61 @@
     });
   }
 
+  /* ---- Monkey quiz ----------------------------------------- */
+  // Without JS each question keeps its native "Show the answer" toggle.
+  var quiz = document.querySelector("[data-quiz]");
+  if (quiz) {
+    var questions = Array.prototype.slice.call(quiz.querySelectorAll("[data-answer]"));
+    var checkBtn = quiz.querySelector("[data-quiz-check]");
+    var resetBtn = quiz.querySelector("[data-quiz-reset]");
+    var scoreEl = quiz.querySelector("[data-quiz-score]");
+    var allRadios = quiz.querySelectorAll('input[type="radio"]');
+
+    var clearQuiz = function () {
+      quiz.querySelectorAll(".quiz__result").forEach(function (el) { el.remove(); });
+      allRadios.forEach(function (r) { r.checked = false; r.disabled = false; });
+      scoreEl.hidden = true;
+      scoreEl.textContent = "";
+      resetBtn.hidden = true;
+      checkBtn.hidden = false;
+    };
+
+    questions.forEach(function (q) { q.querySelector("details").hidden = true; });
+    clearQuiz();
+
+    checkBtn.addEventListener("click", function () {
+      var firstEmpty = questions.filter(function (q) { return !q.querySelector("input:checked"); })[0];
+      if (firstEmpty) {
+        showToast("Question " + (questions.indexOf(firstEmpty) + 1) + " still needs an answer.");
+        firstEmpty.querySelector("input").focus();
+        return;
+      }
+      var right = 0;
+      questions.forEach(function (q) {
+        var ok = q.querySelector("input:checked").value === q.getAttribute("data-answer");
+        if (ok) right += 1;
+        var result = document.createElement("p");
+        result.className = "quiz__result" + (ok ? " quiz__result--right" : "");
+        var verdict = document.createElement("strong");
+        verdict.textContent = ok ? "Correct. " : "Not this time. ";
+        result.appendChild(verdict);
+        result.appendChild(document.createTextNode(q.querySelector("[data-quiz-why]").textContent));
+        q.appendChild(result);
+      });
+      allRadios.forEach(function (r) { r.disabled = true; });
+      scoreEl.textContent = "You got " + right + " out of " + questions.length + ". The answers are under each question.";
+      scoreEl.hidden = false;
+      resetBtn.hidden = false;
+      checkBtn.hidden = true;
+      scoreEl.focus(); // also makes screen readers read the score
+    });
+
+    resetBtn.addEventListener("click", function () {
+      clearQuiz();
+      questions[0].querySelector("input").focus();
+    });
+  }
+
   /* ---- YouTube facade: load the player only when asked ------ */
   // Trusted-Types safe: no innerHTML, only createElement + properties.
   document.querySelectorAll("[data-yt]").forEach(function (link) {
